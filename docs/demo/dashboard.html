@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+<title>peer-anchor Positioning Dashboard — JASA-TM</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --ink: #161822;
+  --muted: #5b6073;
+  --border: #dcdfec;
+  --accent: #2e3a8c;
+  --accent-soft: #e8ebfa;
+  --ok-bg: #e3f5ea;
+  --ok-ink: #135c33;
+  --warn-bg: #fef3de;
+  --warn-ink: #824f08;
+  --err-bg: #fde8e8;
+  --err-ink: #8e1d1d;
+  --code-bg: #eef0f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11131c;
+    --panel: #191c29;
+    --ink: #eceef6;
+    --muted: #9da3b8;
+    --border: #2c3147;
+    --accent: #7485ff;
+    --accent-soft: #22294a;
+    --ok-bg: #163624;
+    --ok-ink: #97e6b7;
+    --warn-bg: #362811;
+    --warn-ink: #f4cb80;
+    --err-bg: #3a1b1b;
+    --err-ink: #f7a6a6;
+    --code-bg: #232738;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+}
+.title { font-size: 1.25rem; font-weight: 700; }
+.meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--muted); }
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 28px 64px; }
+.grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-bottom: 20px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.card h2 { margin: 0 0 12px; font-size: 1.02rem; letter-spacing: -0.01em; }
+.band-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin-bottom: 12px;
+}
+.meter-row { margin: 14px 0; }
+.meter-lbl { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+.meter-track {
+  position: relative;
+  height: 14px;
+  background: var(--code-bg);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.meter-ci {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+}
+.meter-dot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.honesty-box {
+  background: var(--code-bg);
+  border-left: 4px solid var(--accent);
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 14px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.tag { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; }
+.tag-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.tag-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.tag-err { background: var(--err-bg); color: var(--err-ink); }
+.bn-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--bg);
+}
+</style>
+</head>
+<body>
+<script id="pa-positioning-data" type="application/json">{"schema_version":"pa.positioning/1","tool_version":"0.1.0","cohort":{"venue_code":"JASA-TM","venue_name":"Journal of the American Statistical Association (Theory and Methods)","venue_kind":"journal","tier_mode":"A","candidate_path":"main.tex","candidate_sha256":"","cohort_sha256":"","candidate_title":"Minimax Discrepancy Calibration under Misspecified Operator Families (Synthetic Draft)","year_window":[2024,2026],"selected_k":10,"peers":[{"title":"Semiparametric Inference for High-Dimensional Operator Calibration","year":2025,"similarity_score":0.612,"source_api":"crossref","arxiv_v1_pdf_url":"https://arxiv.org/pdf/2501.00001v1.pdf"},{"title":"Distribution-Free Prediction Bands under Covariate Shift","year":2025,"similarity_score":0.544,"source_api":"openalex","arxiv_v1_pdf_url":"https://arxiv.org/pdf/2411.00002v1.pdf"},{"title":"Minimax Optimal Nonparametric Regression on Manifolds","year":2024,"similarity_score":0.509,"source_api":"crossref","arxiv_v1_pdf_url":""},{"title":"Bayesian Inverse Problems with Surrogate Approximation Error","year":2025,"similarity_score":0.487,"source_api":"crossref","arxiv_v1_pdf_url":"https://arxiv.org/pdf/2409.00004v1.pdf"}]},"taste_card":{"historical_base_rate":0.12,"historical_base_rate_source":"ASA JASA editorial reports (~10-14% overall acceptance)","typical_pages_iqr":[22,36],"peer_real_data_prevalence":0.9,"peer_theory_prevalence":0.9,"peer_repro_mention_prevalence":0.8,"candidate_scope_alignment_percentile":64.0,"candidate_features":{"estimated_main_pages":28.5,"theorem_family_count":4,"has_real_data_signal":false,"has_reproducibility_signal":true}},"veto_flags":[{"flag_id":"VETO_SCOPE_FIT","severity":"low","status":"clear","detail":"Topical alignment sits within the matched JASA-TM cohort envelope (64th percentile)."},{"flag_id":"VETO_MISSING_APPLICATION","severity":"high","status":"flagged","detail":"JASA-TM routinely expects a substantive real-data application (present in 90% of matched peers), which was not detected in the draft."}],"standing":{"tier_mode":"A","k_peers":10,"positioning_band":"Within Matched Accepted Cohort IQR (Competitive — Action Needed on Empirical Veto)","safe_toy_warning":false,"scientific_value":{"peer_win_fraction":0.7,"equiv_wins":"7.0/10","jeffreys_90_ci":[0.436,0.887],"permutation_spread":0.1},"evidence_credibility":{"peer_win_fraction":0.433,"equiv_wins":"4.3/10","jeffreys_90_ci":[0.201,0.688],"permutation_spread":0.1},"composite_standing":{"peer_win_fraction":0.552,"jeffreys_90_ci":[0.301,0.785]},"calibrated_conference_probability":null,"bottlenecks":[{"bottleneck_id":"BN-01","impact_weight":1.0,"against_peer":"Semiparametric Inference for High-Dimensional Operator Calibration","objection":"All empirical results are synthetic Gaussian/t4 simulations; JASA T\u0026M referees expect a real physical or scientific case study demonstrating failure of uncalibrated plug-in estimation.","defense_gap":"UNRESOLVED (Section 5 contains synthetic designs only).","counterfactual_fix":"Add a substantive real-data case study or re-route submission to AoS / Bernoulli / SIAM-JUQ where theory-plus-simulation is normative."},{"bottleneck_id":"BN-02","impact_weight":0.5,"against_peer":"Distribution-Free Prediction Bands under Covariate Shift","objection":"Theorem 2 proves a pointwise upper bound in theta without showing whether the remainder term is uniform over compact subsets.","defense_gap":"Lemma B.2 bounds pointwise bias only.","counterfactual_fix":"Either prove uniform entropy control over Theta_0 or explicitly scope Theorem 2 and Section 1 to pointwise convergence."}]},"workbench_export":{"schema_version":"aw.review/1","review_id":"pa-jasa-tm-triage","project_id":"Minimax Discrepancy Calibration under Misspecified Operator Families (Synthetic Draft)","title":"Peer-Anchor Bottlenecks for Journal of the American Statistical Association (Theory and Methods)","created_at":"2026-12-18T21:28:18.448892+00:00","mode":"draft_review","sources":[{"path":"main.tex","sha256":"0000000000000000000000000000000000000000000000000000000000000000","eol":"lf"}],"comments":[],"proposals":[{"id":"PA-VETO_MISSING_APPLICATION","revision":1,"category":"evidence_claims","severity":"blocker","kind":"triage","title":"[JASA-TM] Editorial Screening Flag: VETO_MISSING_APPLICATION","why":"JASA-TM routinely expects a substantive real-data application (present in 90% of matched peers), which was not detected in the draft.","evidence_basis":"peer-anchor deterministic Venue Taste Card (Journal of the American Statistical Association (Theory and Methods))","consequences":["Resolve before submission to reduce desk-reject / panel-triage risk."],"edits":[]},{"id":"PA-BN-01","revision":1,"category":"evidence_claims","severity":"major","kind":"triage","title":"Peer Duel Bottleneck vs. Semiparametric Inference for High-Dimensional Operator ","why":"All empirical results are synthetic Gaussian/t4 simulations; JASA T\u0026M referees expect a real physical or scientific case study demonstrating failure of uncalibrated plug-in estimation.","evidence_basis":"Evidence-bound defense check: UNRESOLVED (Section 5 contains synthetic designs only).","consequences":["Counterfactual flip action: Add a substantive real-data case study or re-route submission to AoS / Bernoulli / SIAM-JUQ where theory-plus-simulation is normative."],"edits":[]},{"id":"PA-BN-02","revision":1,"category":"evidence_claims","severity":"minor","kind":"triage","title":"Peer Duel Bottleneck vs. Distribution-Free Prediction Bands under Covariate Shif","why":"Theorem 2 proves a pointwise upper bound in theta without showing whether the remainder term is uniform over compact subsets.","evidence_basis":"Evidence-bound defense check: Lemma B.2 bounds pointwise bias only.","consequences":["Counterfactual flip action: Either prove uniform entropy control over Theta_0 or explicitly scope Theorem 2 and Section 1 to pointwise convergence."],"edits":[]}]}}</script>
+<header>
+  <div>
+    <div class="title" id="hdr-title"></div>
+    <div class="meta" id="hdr-meta"></div>
+  </div>
+  <div>
+    <button type="button" id="btn-export-wb">Export Bottlenecks for paper-workbench (.json)</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="grid-2">
+    <section class="card" id="standing-card"></section>
+    <section class="card" id="quadrant-card"></section>
+  </div>
+  <section class="card" id="veto-card"></section>
+  <section class="card" id="bottleneck-card"></section>
+  <section class="card" id="taste-card"></section>
+  <section class="card" id="peers-card"></section>
+</div>
+<script>
+(function() {
+  "use strict";
+  const POS = JSON.parse(document.getElementById("pa-positioning-data").textContent);
+  const COHORT = POS.cohort || {};
+  const ST = POS.standing || {};
+  const TC = POS.taste_card || {};
+  const VETOES = POS.veto_flags || [];
+
+  function el(tag, cls, txt) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined && txt !== null) n.textContent = String(txt);
+    return n;
+  }
+
+  document.getElementById("hdr-title").textContent =
+    "peer-anchor · " + (COHORT.venue_name || COHORT.venue_code || "Venue Positioning");
+  document.getElementById("hdr-meta").textContent =
+    "Candidate: " + (COHORT.candidate_title || "") +
+    " · Tier " + (ST.tier_mode || COHORT.tier_mode || "A") +
+    " · Matched Peers K=" + (COHORT.selected_k || 0) +
+    " · Window " + ((COHORT.year_window || []).join("-"));
+
+  // 1. Standing Card
+  const sc = document.getElementById("standing-card");
+  sc.appendChild(el("h2", "", "1. Blind Peer-Anchored Standing"));
+  sc.appendChild(el("div", "band-pill", ST.positioning_band || "Descriptive Taste Card Only"));
+
+  function addMeter(label, obj) {
+    if (!obj) return;
+    const row = el("div", "meter-row");
+    const lbl = el("div", "meter-lbl");
+    lbl.appendChild(el("span", "", label));
+    const ci = obj.jeffreys_90_ci || [0, 1];
+    lbl.appendChild(el("span", "meta", Math.round(obj.peer_win_fraction * 100) + "% win-share (90% CI " + Math.round(ci[0]*100) + "%–" + Math.round(ci[1]*100) + "%)"));
+    row.appendChild(lbl);
+    const tr = el("div", "meter-track");
+    const ciBar = el("div", "meter-ci");
+    ciBar.style.left = (ci[0] * 100) + "%";
+    ciBar.style.width = Math.max(2, (ci[1] - ci[0]) * 100) + "%";
+    tr.appendChild(ciBar);
+    const dot = el("div", "meter-dot");
+    dot.style.left = "calc(" + (obj.peer_win_fraction * 100) + "% - 3px)";
+    tr.appendChild(dot);
+    row.appendChild(tr);
+    sc.appendChild(row);
+  }
+
+  addMeter("Scientific Value (V)", ST.scientific_value);
+  addMeter("Evidence Credibility (H)", ST.evidence_credibility);
+  addMeter("Composite Standing (V × H)", ST.composite_standing);
+
+  if (ST.calibrated_conference_probability) {
+    const cp = ST.calibrated_conference_probability;
+    const pBox = el("div", "honesty-box");
+    pBox.textContent =
+      "Tier C OpenReview-Calibrated P(Accept): " + (cp.p_accept * 100).toFixed(1) +
+      "% (90% interval " + (cp.ci_90[0] * 100).toFixed(1) + "%–" + (cp.ci_90[1] * 100).toFixed(1) +
+      "%, base rate " + (cp.venue_base_rate * 100).toFixed(1) + "%).";
+    sc.appendChild(pBox);
+  } else {
+    sc.appendChild(el("div", "honesty-box",
+      "What This Number Is (and Is Not): Win-share measures blind comparative standing against K=" +
+      (COHORT.selected_k || 0) + " actually published/funded peers at " + (COHORT.venue_code || "this venue") +
+      ". Because rejected journal/grant submissions are unobservable (f_0 non-identifiability), peer-anchor refuses to fabricate unvalidated point acceptance probabilities."));
+  }
+
+  // 2. 2D Value vs. Credibility SVG Quadrant
+  const qc = document.getElementById("quadrant-card");
+  qc.appendChild(el("h2", "", "2. Value (V) vs. Credibility (H) Map"));
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 300 230");
+  svg.style.width = "100%";
+  svg.style.maxHeight = "220px";
+
+  function svgEl(name, attrs, text) {
+    const n = document.createElementNS(svgNS, name);
+    Object.keys(attrs).forEach(function(k) { n.setAttribute(k, attrs[k]); });
+    if (text) n.textContent = text;
+    return n;
+  }
+  svg.appendChild(svgEl("rect", { x: 40, y: 15, width: 240, height: 180, fill: "none", stroke: "#8b92a8", "stroke-width": "1.2" }));
+  svg.appendChild(svgEl("line", { x1: 160, y1: 15, x2: 160, y2: 195, stroke: "#8b92a8", "stroke-dasharray": "4,4" }));
+  svg.appendChild(svgEl("line", { x1: 40, y1: 105, x2: 280, y2: 105, stroke: "#8b92a8", "stroke-dasharray": "4,4" }));
+  svg.appendChild(svgEl("text", { x: 160, y: 218, "text-anchor": "middle", "font-size": "11", fill: "#6b7280" }, "Evidence Credibility (H) →"));
+  svg.appendChild(svgEl("text", { x: 14, y: 105, "text-anchor": "middle", "font-size": "11", fill: "#6b7280", transform: "rotate(-90 14 105)" }, "Scientific Value (V) →"));
+  svg.appendChild(svgEl("text", { x: 220, y: 34, "text-anchor": "middle", "font-size": "10", fill: "#135c33" }, "Strong Contender"));
+  svg.appendChild(svgEl("text", { x: 100, y: 34, "text-anchor": "middle", "font-size": "10", fill: "#824f08" }, "Bold / Under-Proved"));
+  svg.appendChild(svgEl("text", { x: 220, y: 184, "text-anchor": "middle", "font-size": "10", fill: "#8e1d1d" }, "Polished Safe-Toy"));
+
+  if (ST.scientific_value && ST.evidence_credibility) {
+    const cx = 40 + (ST.evidence_credibility.peer_win_fraction * 240);
+    const cy = 195 - (ST.scientific_value.peer_win_fraction * 180);
+    svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 7, fill: "#2e3a8c" }));
+    svg.appendChild(svgEl("text", { x: Math.min(245, cx + 10), y: Math.max(28, cy - 6), "font-size": "11", "font-weight": "700", fill: "#2e3a8c" }, "Draft"));
+  }
+  qc.appendChild(svg);
+
+  // 3. Editorial & Desk-Reject Veto Checks
+  const vc = document.getElementById("veto-card");
+  vc.appendChild(el("h2", "", "3. Editorial Screening & Desk-Reject Veto Checks"));
+  const vTbl = el("table");
+  const vHead = el("tr");
+  ["Check", "Status", "Diagnostic Detail"].forEach(function(h) { vHead.appendChild(el("th", "", h)); });
+  vTbl.appendChild(vHead);
+  VETOES.forEach(function(v) {
+    const tr = el("tr");
+    tr.appendChild(el("td", "meta", v.flag_id));
+    const tdS = el("td");
+    tdS.appendChild(el("span", "tag " + (v.status === "flagged" ? "tag-err" : "tag-ok"), v.status));
+    tr.appendChild(tdS);
+    tr.appendChild(el("td", "", v.detail));
+    vTbl.appendChild(tr);
+  });
+  vc.appendChild(vTbl);
+
+  // 4. Counterfactual-Flip Bottlenecks
+  const bc = document.getElementById("bottleneck-card");
+  bc.appendChild(el("h2", "", "4. Highest-Leverage Revision Bottlenecks (Stage C Prosecutor / Defender Duels)"));
+  const bns = ST.bottlenecks || [];
+  if (!bns.length) {
+    bc.appendChild(el("div", "meta", "No unresolved Stage C duel bottlenecks recorded (or run is in Taste-Card-only mode)."));
+  } else {
+    bns.forEach(function(b) {
+      const box = el("div", "bn-item");
+      box.appendChild(el("strong", "", b.bottleneck_id + " · vs. " + b.against_peer));
+      box.appendChild(el("div", "", "Objection: " + b.objection));
+      box.appendChild(el("div", "meta", "Defense check: " + (b.defense_gap || "UNRESOLVED")));
+      box.appendChild(el("div", "", "Highest-leverage fix: " + b.counterfactual_fix));
+      bc.appendChild(box);
+    });
+  }
+
+  // 5. Venue Taste Card
+  const tCard = document.getElementById("taste-card");
+  tCard.appendChild(el("h2", "", "5. Deterministic Venue Taste Card"));
+  const cf = TC.candidate_features || {};
+  const tTbl = el("table");
+  const tHdr = el("tr");
+  ["Feature", "Matched Venue Cohort", "Your Draft"].forEach(function(h) { tHdr.appendChild(el("th", "", h)); });
+  tTbl.appendChild(tHdr);
+  const tRows = [
+    ["Historical Base Rate", (TC.historical_base_rate ? Math.round(TC.historical_base_rate * 100) + "% (" + (TC.historical_base_rate_source || "") + ")" : "n/a"), "—"],
+    ["Typical Main Pages (IQR)", (TC.typical_pages_iqr ? TC.typical_pages_iqr.join("–") + " pp" : "n/a"), (cf.estimated_main_pages || "n/a") + " pp est."],
+    ["Real-Data / Benchmark Prevalence", (TC.peer_real_data_prevalence !== null && TC.peer_real_data_prevalence !== undefined ? Math.round(TC.peer_real_data_prevalence * 100) + "% of peers" : "n/a"), cf.has_real_data_signal ? "Detected" : "Not detected"],
+    ["Formal Theory / Theorem Prevalence", (TC.peer_theory_prevalence !== null && TC.peer_theory_prevalence !== undefined ? Math.round(TC.peer_theory_prevalence * 100) + "% of peers" : "n/a"), (cf.theorem_family_count || 0) + " theorem-family envs"],
+    ["Reproducibility / Code Mention", (TC.peer_repro_mention_prevalence !== null && TC.peer_repro_mention_prevalence !== undefined ? Math.round(TC.peer_repro_mention_prevalence * 100) + "% of peers" : "n/a"), cf.has_reproducibility_signal ? "Detected" : "Not detected"]
+  ];
+  tRows.forEach(function(r) {
+    const tr = el("tr");
+    tr.appendChild(el("td", "", r[0]));
+    tr.appendChild(el("td", "", r[1]));
+    tr.appendChild(el("td", "meta", r[2]));
+    tTbl.appendChild(tr);
+  });
+  tCard.appendChild(tTbl);
+
+  // 6. Matched Peers Table
+  const pc = document.getElementById("peers-card");
+  pc.appendChild(el("h2", "", "6. Matched Published / Funded Anchor Cohort"));
+  const pTbl = el("table");
+  const pHdr = el("tr");
+  ["#", "Title", "Year", "Similarity", "Source / Pre-Revision Anchor"].forEach(function(h) { pHdr.appendChild(el("th", "", h)); });
+  pTbl.appendChild(pHdr);
+  (COHORT.peers || []).forEach(function(p, idx) {
+    const tr = el("tr");
+    tr.appendChild(el("td", "meta", String(idx + 1)));
+    tr.appendChild(el("td", "", p.title || ""));
+    tr.appendChild(el("td", "meta", String(p.year || "")));
+    tr.appendChild(el("td", "meta", p.similarity_score !== undefined ? Number(p.similarity_score).toFixed(3) : ""));
+    tr.appendChild(el("td", "meta", (p.source_api || "") + (p.arxiv_v1_pdf_url ? " · arXiv v1 available" : "")));
+    pTbl.appendChild(tr);
+  });
+  pc.appendChild(pTbl);
+
+  document.getElementById("btn-export-wb").addEventListener("click", function() {
+    const wb = POS.workbench_export || {};
+    const blob = new Blob([JSON.stringify(wb, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bottlenecks.review.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
+</body>
+</html>

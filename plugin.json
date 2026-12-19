@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "peer-anchor",
+  "version": "0.5.1",
+  "description": "Blind peer-anchored comparative positioning, deterministic Venue Taste Cards, desk-reject veto checks, and revision bottleneck tracking for journals (AoS, JASA, Biometrika, Technometrics, SIAM/ASA JUQ, JMLR), ML conferences (ICLR, NeurIPS, ICML), and research grants (NSF DMS/CISE, NIH R01).",
+  "author": {
+    "name": "Chaoan Li"
+  },
+  "homepage": "https://github.com/ChaoanLi/peer-anchor",
+  "repository": "https://github.com/ChaoanLi/peer-anchor",
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-label="peer-anchor: blind peer-anchored positioning and bottleneck diagnostics for journals, conferences, and research grants">
+  <rect x="3" y="3" width="1194" height="384" rx="18" fill="#f6f7fb" stroke="#dcdfec" stroke-width="2"/>
+  <rect x="3" y="3" width="12" height="384" rx="6" fill="#2e3a8c"/>
+
+  <text x="68" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#161822">peer-anchor</text>
+  <rect x="445" y="54" width="248" height="34" rx="8" fill="#e8ebfa" stroke="#c2caec" stroke-width="1.2"/>
+  <text x="569" y="77" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#2e3a8c">Journals · Conf · Grants</text>
+
+  <text x="70" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22.5" fill="#4b5063">
+    Where does your draft stand among the papers or awards your target venue actually accepted?
+  </text>
+
+  <!-- NAIVE LLM REVIEWER -->
+  <rect x="68" y="168" width="490" height="182" rx="14" fill="#fdf0ef" stroke="#efc6c2" stroke-width="1.5"/>
+  <text x="94" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2.0" fill="#a83228">NAIVE AI REVIEWER</text>
+  <text x="94" y="236" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#6e3b36">"7.5 / 10 — Solid paper, likely accept!"</text>
+  <text x="94" y="268" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#6e3b36">Sycophancy + unanchored harshness drift</text>
+  <text x="94" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#6e3b36">Fooled by elaborate math on trivial problems</text>
+  <text x="94" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#993d35">Fake 81.4% precision on uncalibrated journals</text>
+
+  <!-- ARROW -->
+  <text x="595" y="268" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#2e3a8c">&#8594;</text>
+
+  <!-- PEER-ANCHOR -->
+  <rect x="642" y="168" width="490" height="182" rx="14" fill="#eef0fb" stroke="#c3c9ec" stroke-width="1.5"/>
+  <text x="668" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2.0" fill="#2e3a8c">BLIND PEER-ANCHORED STANDING</text>
+  <text x="668" y="236" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="600" fill="#1c2247">Shuffled blind vs. K=10 matched published peers</text>
+  <text x="668" y="268" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#273063">Isolated Value (V) vs. Credibility (H) + Duels</text>
+  <text x="668" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" fill="#2e3a8c">Taste Card · Desk-Reject Vetoes · 90% Jeffreys CI</text>
+  <text x="668" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#3a4699">Exports aw.review/1 -&gt; paper-workbench Δ-loop</text>
+</svg>

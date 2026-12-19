@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 170" role="img" aria-label="Five-stage peer-anchor workflow: Fetch Matched Cohort, Deterministic Taste Card, Blind V/H Ranking, Bidirectional Duels, and Frozen-Cohort Delta Loop">
+  <rect x="2" y="2" width="1156" height="166" rx="14" fill="#f6f7fb" stroke="#dcdfec" stroke-width="1.5"/>
+
+  <rect x="22" y="28" width="204" height="114" rx="10" fill="#ffffff" stroke="#c3c9ec" stroke-width="1.5"/>
+  <text x="124" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2e3a8c">1. RETRIEVE COHORT</text>
+  <text x="124" y="82" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#232738">Crossref · arXiv v1 · DBLP</text>
+  <text x="124" y="104" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" fill="#5b6073">NSF Awards · NIH RePORTER</text>
+  <text x="124" y="125" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#2e3a8c">Local BM25 + MMR (0 leak)</text>
+
+  <text x="241" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#2e3a8c">&#8594;</text>
+
+  <rect x="256" y="28" width="204" height="114" rx="10" fill="#ffffff" stroke="#c3c9ec" stroke-width="1.5"/>
+  <text x="358" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2e3a8c">2. TASTE CARD &amp; VETOES</text>
+  <text x="358" y="82" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#232738">Theory vs. Real-Data Norms</text>
+  <text x="358" y="104" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" fill="#5b6073">Scope Cohesion Percentile</text>
+  <text x="358" y="125" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#2e3a8c">Desk-Reject Risk Screening</text>
+
+  <text x="475" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#2e3a8c">&#8594;</text>
+
+  <rect x="490" y="28" width="204" height="114" rx="10" fill="#ffffff" stroke="#c3c9ec" stroke-width="1.5"/>
+  <text x="592" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2e3a8c">3. BLIND V × H RANKING</text>
+  <text x="592" y="82" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#232738">Opaque Doc_01..Doc_11</text>
+  <text x="592" y="104" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" fill="#5b6073">Isolated Value vs Credibility</text>
+  <text x="592" y="125" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#2e3a8c">Safe-Toy Harmonic Guard</text>
+
+  <text x="709" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#2e3a8c">&#8594;</text>
+
+  <rect x="724" y="28" width="204" height="114" rx="10" fill="#ffffff" stroke="#c3c9ec" stroke-width="1.5"/>
+  <text x="826" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2e3a8c">4. ADVERSARIAL DUELS</text>
+  <text x="826" y="82" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#232738">Prosecutor → Defender</text>
+  <text x="826" y="104" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" fill="#5b6073">Bidirectional (A,B) &amp; (B,A)</text>
+  <text x="826" y="125" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#2e3a8c">Counterfactual Flip Actions</text>
+
+  <text x="943" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#2e3a8c">&#8594;</text>
+
+  <rect x="958" y="28" width="180" height="114" rx="10" fill="#eef0fb" stroke="#2e3a8c" stroke-width="1.5"/>
+  <text x="1048" y="56" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2e3a8c">5. WORKBENCH Δ-LOOP</text>
+  <text x="1048" y="82" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" fill="#1c2247">dashboard.html + CI</text>
+  <text x="1048" y="104" text-anchor="middle" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" fill="#273063">aw.review/1 Export</text>
+  <text x="1048" y="125" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#2e3a8c">Frozen-Cohort Re-Test</text>
+</svg>

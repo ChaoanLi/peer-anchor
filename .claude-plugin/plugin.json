@@ -1,0 +1,21 @@
+{
+  "name": "peer-anchor",
+  "description": "Blind peer-anchored comparative positioning, deterministic Venue Taste Cards, desk-reject veto checks, and revision bottleneck tracking for journals, ML conferences, and NSF/NIH grants.",
+  "version": "0.5.1",
+  "author": {
+    "name": "Chaoan Li"
+  },
+  "homepage": "https://github.com/ChaoanLi/peer-anchor",
+  "repository": "https://github.com/ChaoanLi/peer-anchor",
+  "license": "MIT",
+  "keywords": [
+    "peer-review",
+    "paper-positioning",
+    "statistics",
+    "uncertainty-quantification",
+    "machine-learning",
+    "grants",
+    "nsf",
+    "nih"
+  ]
+}

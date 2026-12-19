@@ -1,0 +1,11 @@
+{
+  "name": "peer-anchor",
+  "version": "0.5.1",
+  "description": "Blind peer-anchored positioning for journals, conferences, and federal research grants.",
+  "author": {
+    "name": "Chaoan Li"
+  },
+  "homepage": "https://github.com/ChaoanLi/peer-anchor",
+  "repository": "https://github.com/ChaoanLi/peer-anchor",
+  "license": "MIT"
+}

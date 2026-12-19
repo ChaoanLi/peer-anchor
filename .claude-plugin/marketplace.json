@@ -1,0 +1,19 @@
+{
+  "name": "peer-anchor",
+  "owner": {
+    "name": "Chaoan Li"
+  },
+  "metadata": {
+    "description": "Blind peer-anchored positioning and bottleneck diagnostics for academic journals, conferences, and grants.",
+    "version": "0.5.0"
+  },
+  "plugins": [
+    {
+      "name": "peer-anchor",
+      "source": "./",
+      "description": "Benchmark drafts or proposals against K=10 matched published papers or funded awards via blind V\u00d7H ranking and Prosecutor/Defender duels.",
+      "version": "0.5.1",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "peer-anchor: Blind Peer-Anchored Positioning for Journals, Conferences, and Research Grants"
+message: "If you use peer-anchor in academic work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Li
+    given-names: Chaoan
+repository-code: "https://github.com/ChaoanLi/peer-anchor"
+url: "https://github.com/ChaoanLi/peer-anchor"
+license: MIT
+version: "0.5.1"
+date-released: "2026-12-19"
+keywords:
+  - peer-review
+  - venue-positioning
+  - statistics
+  - uncertainty-quantification
+  - machine-learning
+  - grants
