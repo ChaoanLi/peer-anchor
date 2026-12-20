@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **已统一升级并入旗舰总仓 [`ChaoanLi/PaperArsenal`](https://github.com/ChaoanLi/PaperArsenal)** —— `peer-anchor`、`academic-writing` 四技能套件与全闭环自主科研引擎（`arsenal top` SSH 终端看板、`arsenal serve`、苏格拉底式对话对齐）现已合并至单一旗舰仓库持续维护：**[github.com/ChaoanLi/PaperArsenal](https://github.com/ChaoanLi/PaperArsenal)** · **[在线交互展示](https://chaoanli.github.io/PaperArsenal/)**。
+
 <div align="center">
 
 <img src="assets/banner.svg" alt="peer-anchor：面向统计/数学期刊、机器学习顶会与 NSF/NIH 科研基金的同侪盲审锚定评估与迭代引擎" width="880">

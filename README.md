@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Unified into [`ChaoanLi/PaperArsenal`](https://github.com/ChaoanLi/PaperArsenal)** — `peer-anchor`, the 4-skill `academic-writing` suite, and the autonomous research engine (`arsenal top` SSH TUI, `arsenal serve`, and Socratic onboarding) are now actively maintained in a single flagship repository: **[github.com/ChaoanLi/PaperArsenal](https://github.com/ChaoanLi/PaperArsenal)** · **[Interactive Showcase](https://chaoanli.github.io/PaperArsenal/)**.
+
 <div align="center">
 
 <img src="assets/banner.svg" alt="peer-anchor: blind peer-anchored comparative positioning, Venue Taste Cards, and bottleneck diagnostics for journals, conferences, and research grants" width="880">
